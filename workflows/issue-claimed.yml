@@ -1,0 +1,51 @@
+
+name: Issue Claim Automation
+
+on:
+  issues:
+    types: [assigned, unassigned]
+
+permissions:
+  issues: write
+
+jobs:
+  update-issue-status:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Update issue labels
+        uses: actions/github-script@v7
+
+        with:
+          script: |
+            const issue = context.payload.issue;
+            const issue_number = issue.number;
+
+            const assignees = issue.assignees || [];
+
+            if (assignees.length > 0) {
+              await github.rest.issues.addLabels({
+                ...context.repo,
+                issue_number,
+                labels: ["status:claimed"]
+              });
+
+              await github.rest.issues.removeLabel({
+                ...context.repo,
+                issue_number,
+                name: "status:available"
+              }).catch(() => {});
+
+            } else {
+              await github.rest.issues.addLabels({
+                ...context.repo,
+                issue_number,
+                labels: ["status:available"]
+              });
+
+              await github.rest.issues.removeLabel({
+                ...context.repo,
+                issue_number,
+                name: "status:claimed"
+              }).catch(() => {});
+            }
