@@ -1,0 +1,14 @@
+blank_issues_enabled: true
+
+contact_links:
+  - name: 💬 GitHub Discussions
+    url: https://github.com/orgs/code-sekho/discussions
+    about: Ask questions and connect with the Code Sekho community.
+
+  - name: 🤝 Contribution Guidelines
+    url: https://github.com/code-sekho/.github/blob/main/CONTRIBUTING.md
+    about: Read our contribution guidelines before submitting changes.
+
+  - name: 📜 Code of Conduct
+    url: https://github.com/code-sekho/.github/blob/main/CODE_OF_CONDUCT.md
+    about: Read our community standards and expectations.
